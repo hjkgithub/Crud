@@ -1,11 +1,31 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import TextForm from "./components/TextForm";
+import SavedList from "./components/SavedList";
 
 export default function Home() {
   const [text, setText] = useState("");
   const [items, setItems] = useState([]);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const data = localStorage.getItem("crud_items");
+
+    if (data) setItems(JSON.parse(data));
+
+    setLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (loaded) {
+      localStorage.setItem(
+        "crud_items",
+        JSON.stringify(items)
+      );
+    }
+  }, [items, loaded]);
 
   function saveText() {
     if (!text.trim()) return;
@@ -14,26 +34,24 @@ export default function Home() {
     setText("");
   }
 
+  function deleteText(index) {
+    setItems(items.filter((_, i) => i !== index));
+  }
+
   return (
-    <main style={{ padding: "30px", maxWidth: "600px", margin: "auto" }}>
+    <main>
       <h1>My CRUD App</h1>
 
-      <input
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        placeholder="Enter something..."
-        style={{ padding: "12px", width: "100%", boxSizing: "border-box" }}
+      <TextForm
+        text={text}
+        setText={setText}
+        onSave={saveText}
       />
 
-      <button onClick={saveText} style={{ padding: "12px", marginTop: "10px" }}>
-        Save
-      </button>
-
-      <h3>Saved Data</h3>
-
-      {items.map((item, index) => (
-        <p key={index}>{item}</p>
-      ))}
+      <SavedList
+        items={items}
+        onDelete={deleteText}
+      />
     </main>
   );
 }
