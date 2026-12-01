@@ -38,20 +38,25 @@ export default function Home() {
     setItems(items.filter((_, i) => i !== index));
   }
 
-  return (
-    <main>
-      <h1>My CRUD App</h1>
+  
+return (
+  <main>
+    <h1>My CRUD App ✨</h1>
+    <p className="subtitle">
+      Your simple space to write and save your thoughts.
+    </p>
 
-      <TextForm
-        text={text}
-        setText={setText}
-        onSave={saveText}
-      />
+    <TextForm
+      text={text}
+      setText={setText}
+      onSave={saveText}
+    />
 
-      <SavedList
-        items={items}
-        onDelete={deleteText}
-      />
-    </main>
-  );
+    <SavedList
+      items={items}
+      onDelete={deleteText}
+    />
+  </main>
+);
+  
 }
