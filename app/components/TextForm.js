@@ -3,16 +3,17 @@
 
 export default function TextForm({ text, setText, onSave }) {
   return (
-    <div>
+    <div className="form-card">
+      <h3>✍️ Write Something</h3>
+
       <textarea
         value={text}
         onChange={(e) => setText(e.target.value)}
-        placeholder="Write something..."
+        placeholder="Start writing here..."
         rows={4}
       />
 
-      <button onClick={onSave}>Save</button>
+      <button onClick={onSave}>+ Save Text</button>
     </div>
   );
 }
-
