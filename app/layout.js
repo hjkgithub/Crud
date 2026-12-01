@@ -1,4 +1,6 @@
 
+import "./globals.css";
+
 export const metadata = {
   title: "My CRUD App",
   description: "A simple text saving application",
